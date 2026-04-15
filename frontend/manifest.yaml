@@ -1,0 +1,7 @@
+---
+applications:
+  - name: orbitIntegration_monitorwith_event_mesh_app
+    memory: 9G
+    buildpacks:
+      - staticfile_buildpack
+    path: dist

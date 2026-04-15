@@ -1,0 +1,17 @@
+Flask
+flask_cors
+langchain~=0.3.25
+langchain-core
+langchain-community~=0.3.25
+six
+flask-cors
+sqlalchemy-hana
+sap-ai-sdk-gen[all]
+hdbcli
+SQLAlchemy
+uuid
+
+markdown
+Pygments
+pymdown-extensions
+beautifulsoup4

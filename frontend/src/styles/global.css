@@ -1,0 +1,112 @@
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --orbit-blue:        #2563eb;
+  --orbit-blue-light:  #3b82f6;
+  --orbit-blue-dim:    #eff6ff;
+  --orbit-indigo:      #4f46e5;
+  --orbit-purple:      #7c3aed;
+  --orbit-teal:        #0d9488;
+  --orbit-green:       #16a34a;
+  --orbit-green-light: #f0fdf4;
+  --orbit-amber:       #d97706;
+  --orbit-amber-light: #fffbeb;
+  --orbit-red:         #dc2626;
+  --orbit-red-light:   #fef2f2;
+  --orbit-gray-50:     #f9fafb;
+  --orbit-gray-100:    #f4f5f7;
+  --orbit-gray-200:    #e8eaed;
+  --orbit-gray-300:    #d1d5db;
+  --orbit-gray-600:    #6b7280;
+  --orbit-gray-700:    #374151;
+  --orbit-gray-900:    #111827;
+
+  --orbit-sidebar-bg:        #1c2333;
+  --orbit-sidebar-hover:     rgba(255,255,255,0.06);
+  --orbit-sidebar-active:    rgba(59,130,246,0.14);
+  --orbit-sidebar-text:      #c9d1e0;
+  --orbit-sidebar-text-muted:#64748b;
+
+  --orbit-shadow-sm:  0 1px 2px rgba(0,0,0,0.06);
+  --orbit-shadow-md:  0 2px 8px rgba(0,0,0,0.08);
+  --orbit-shadow-lg:  0 6px 20px rgba(0,0,0,0.10);
+  --orbit-radius:     0.625rem;
+  --orbit-radius-sm:  0.375rem;
+  --orbit-radius-lg:  0.75rem;
+  --orbit-transition: 0.18s ease;
+}
+
+/* ── Resets ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 0.875rem;
+  background: var(--orbit-gray-100);
+  color: var(--orbit-gray-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--orbit-gray-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--orbit-gray-600); }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Utility ───────────────────────────────────────────────────────────────── */
+.animate-in { animation: fade-in-up 0.25s ease both; }
+
+/* ── Page containers ───────────────────────────────────────────────────────── */
+.orbit-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+  padding: 1.5rem;
+  animation: fade-in 0.2s ease both;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────────── */
+.orbit-card {
+  background: #fff;
+  border-radius: var(--orbit-radius);
+  box-shadow: var(--orbit-shadow-sm);
+  border: 1px solid var(--orbit-gray-200);
+}
+
+/* ── Status colours ────────────────────────────────────────────────────────── */
+.status-failed     { color: var(--orbit-red);   background: var(--orbit-red-light); }
+.status-success    { color: var(--orbit-green);  background: var(--orbit-green-light); }
+.status-processing { color: var(--orbit-blue);   background: var(--orbit-blue-dim); }
+.status-retry      { color: var(--orbit-amber);  background: var(--orbit-amber-light); }

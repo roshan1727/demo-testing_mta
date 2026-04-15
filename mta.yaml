@@ -1,0 +1,46 @@
+_schema-version: 3.3.0
+ID: capm_mtar
+description: Multi-target application for the React frontend and Python backend.
+version: 1.0.0
+
+parameters:
+  enable-parallel-deployments: true
+  app_host: capm-mtar
+
+modules:
+  - name: capm-mtar-backend
+    type: python
+    path: python_srv
+    parameters:
+      buildpack: python_buildpack
+      command: python app.py
+      memory: 1G
+      disk-quota: 2G
+      instances: 1
+      health-check-type: http
+      health-check-http-endpoint: /api/welcome
+      routes:
+        - route: ${app_host}.${default-domain}/api
+    build-parameters:
+      ignore:
+        - venv/
+        - .venv/
+        - __pycache__/
+
+  - name: capm-mtar-frontend
+    type: staticfile
+    path: frontend
+    parameters:
+      buildpack: staticfile_buildpack
+      memory: 256M
+      disk-quota: 512M
+      instances: 1
+      routes:
+        - route: ${app_host}.${default-domain}
+    build-parameters:
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      ignore:
+        - node_modules/
